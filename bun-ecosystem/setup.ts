@@ -7,7 +7,7 @@ const CHAIN_LENGTH = 5
 
 export default async function setup({ provide }: TestProject) {
   const forkUrl =
-    "https://base-sepolia.g.alchemy.com/v2/EX-Rh8dvlZU3i-WJlp9gpK17PjzOWRlL"
+    process.env.BASE_SEPOLIA_RPC_URL ?? "https://sepolia.base.org"
 
   const ecosystem = await toEcosystem({
     chainLength: CHAIN_LENGTH,

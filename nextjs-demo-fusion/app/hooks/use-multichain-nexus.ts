@@ -34,8 +34,8 @@ export function useMultichainNexus() {
       ) {
 
 
-        const sourceTransport = http(sourceChain.id === 10 ? "https://opt-mainnet.g.alchemy.com/v2/sW0MVUHI7kUFIKTmY9HV9G8o3tlffvv4" : undefined)
-        const destinationTransport = http(destinationChain.id === 8453 ? "https://base-mainnet.g.alchemy.com/v2/sW0MVUHI7kUFIKTmY9HV9G8o3tlffvv4" : undefined)
+        const sourceTransport = http(sourceChain.id === 10 ? process.env.NEXT_PUBLIC_OPTIMISM_RPC_URL : undefined)
+        const destinationTransport = http(destinationChain.id === 8453 ? process.env.NEXT_PUBLIC_BASE_RPC_URL : undefined)
 
         const mcNexus = await toMultichainNexusAccount({
           chains: [sourceChain, destinationChain],
